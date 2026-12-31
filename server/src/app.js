@@ -9,6 +9,7 @@ import { healthRouter } from './routes/health.routes.js'
 import { userRouter } from './routes/user.routes.js'
 import { eventRouter } from './routes/event.routes.js'
 import { bookingRouter } from './routes/booking.routes.js'
+import { adminRouter } from './routes/admin.routes.js'
 
 export const app = express()
 
@@ -28,6 +29,7 @@ app.use('/api/auth', authRouter)
 app.use('/api/users', userRouter)
 app.use('/api/events', eventRouter)
 app.use('/api/bookings', bookingRouter)
+app.use('/api/admin', adminRouter)
 
 
 
