@@ -1,6 +1,7 @@
 import { z } from 'zod';
-import { emailSchema, passwordSchema } from './auth.validator';
+import { emailSchema, passwordSchema, usernameSchema } from './auth.validator.js';
 
+const phoneNullableSchema = z.union([z.string().trim().min(7).max(20), z.null()])
 
 const urlNullableSchema = z.union([z.url('Must be a valid URL').max(500), z.null()])
 const slugSchema = z
