@@ -1,0 +1,35 @@
+import cookieParser from 'cookie-parser'
+import express from 'express'
+import cors from 'cors'
+import { clientUrl } from './config/env.js'
+import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js'
+import { requestId } from './middlewares/requestId.js'
+import { authRouter } from './routes/auth.routes.js'
+import { healthRouter } from './routes/health.routes.js'
+import { userRouter } from './routes/user.routes.js'
+import { eventRouter } from './routes/event.routes.js'
+import { bookingRouter } from './routes/booking.routes.js'
+
+export const app = express()
+
+app.use(
+    cors({
+        origin: clientUrl,
+        credentials: true,
+    })
+);
+
+app.use(requestId)
+app.use(express.json())
+app.use(cookieParser())
+
+app.use('/api/health', healthRouter)
+app.use('/api/auth', authRouter)
+app.use('/api/users', userRouter)
+app.use('/api/events', eventRouter)
+app.use('/api/bookings', bookingRouter)
+
+
+
+app.use(notFoundHandler)
+app.use(errorHandler)

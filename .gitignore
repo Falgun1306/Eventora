@@ -1,0 +1,78 @@
+# Dependencies
+node_modules/
+client/node_modules/
+server/node_modules/
+
+# Build & cache outputs
+dist/
+dist-ssr/
+client/dist/
+client/dist-ssr/
+build/
+coverage/
+.vite/
+.cache/
+
+# Environment variables & secrets (root, client, server & nested)
+.env
+.env.*
+client/.env
+client/.env.*
+server/.env
+server/.env.*
+*.local
+client/*.local
+server/*.local
+!.env.example
+!**/.env.example
+!client/.env.example
+!server/.env.example
+*.pem
+*.key
+*.crt
+*.cer
+*.p12
+*.pfx
+*.jks
+*.keystore
+*credentials*.json
+*service-account*.json
+*secret*.json
+secrets/
+
+# Local databases & backups
+*.sqlite
+*.sqlite3
+*.db
+*.dump
+*.bak
+*.sql.gz
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+*~
+
+# Local temp / uploads
+tmp/
+temp/
+uploads/
+server/uploads/
