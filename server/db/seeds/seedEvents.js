@@ -144,10 +144,60 @@ function buildEvents() {
       endTime: daysFromNow(14, 18, 0),
       capacity: 800,
       isFeatured: true,
+      highlights: [
+        '12 technical sessions across 2 tracks',
+        'Lunch, filter coffee & networking',
+        'GST-compliant invoice on checkout',
+        'Session recordings included',
+      ],
       tickets: [
-        { name: 'Regular', pricePaise: 129900, total: 500, available: 320 },
-        { name: 'Premium', pricePaise: 249900, total: 200, available: 110 },
-        { name: 'VIP', pricePaise: 499900, total: 100, available: 45 },
+        {
+          name: 'Regular',
+          description: 'Full access to both tracks, lunch & labs',
+          pricePaise: 129900,
+          total: 500,
+          available: 320,
+        },
+        {
+          name: 'Premium',
+          description: 'Priority seating, lunch & workshop kit',
+          pricePaise: 249900,
+          total: 200,
+          available: 110,
+        },
+        {
+          name: 'VIP',
+          description: 'Speaker dinner & front-row seating',
+          pricePaise: 499900,
+          total: 100,
+          available: 0,
+        },
+      ],
+      schedule: [
+        {
+          startTime: '09:00',
+          endTime: '09:45',
+          title: 'Registration & Morning Chai',
+          description: 'Badge pickup at Main Foyer, Mahatma Mandir.',
+        },
+        {
+          startTime: '10:00',
+          endTime: '11:00',
+          title: 'Keynote: Scaling Multi-Region UPI & Ledger Systems',
+          description: 'Aarav Patel · Principal Cloud Architect, SkyScale Systems',
+        },
+        {
+          startTime: '11:30',
+          endTime: '12:30',
+          title: 'Zero-Downtime PostgreSQL Migrations at Scale',
+          description: 'Meera Shah · Staff Database Engineer, DataForge India',
+        },
+        {
+          startTime: '14:00',
+          endTime: '15:15',
+          title: 'Building Resilient Payment Architectures',
+          description: 'Rohan Desai · VP of Engineering, FinStack Labs',
+        },
       ],
       speakers: [
         {
@@ -182,9 +232,47 @@ function buildEvents() {
       endTime: daysFromNow(10, 17, 30),
       capacity: 600,
       isFeatured: true,
+      highlights: [
+        'React 19 & Server Components deep dives',
+        'Live performance profiling clinics',
+        'Networking lunch & swag kit',
+        'Access to all talk slides & repos',
+      ],
       tickets: [
-        { name: 'Regular', pricePaise: 149900, total: 400, available: 42 },
-        { name: 'VIP', pricePaise: 349900, total: 200, available: 18 },
+        {
+          name: 'Regular',
+          description: 'Full-day conference pass & lunch',
+          pricePaise: 149900,
+          total: 400,
+          available: 42,
+        },
+        {
+          name: 'VIP',
+          description: 'Front-row access & speaker roundtable',
+          pricePaise: 349900,
+          total: 200,
+          available: 18,
+        },
+      ],
+      schedule: [
+        {
+          startTime: '09:30',
+          endTime: '10:15',
+          title: 'Check-in & Coffee',
+          description: 'Collect your badge and connect with attendees.',
+        },
+        {
+          startTime: '10:15',
+          endTime: '11:15',
+          title: 'Design Tokens & Accessible React Primitives',
+          description: 'Ananya Rao · Staff Frontend Engineer, KiteUI',
+        },
+        {
+          startTime: '11:45',
+          endTime: '12:45',
+          title: 'React Compiler & Core Web Vitals in Production',
+          description: 'Vikram Nair · Performance Lead, FlipScale',
+        },
       ],
       speakers: [
         {
@@ -213,9 +301,46 @@ function buildEvents() {
       endTime: daysFromNow(18, 22, 30),
       capacity: 350,
       isFeatured: true,
+      highlights: [
+        '2 live acoustic sets by indie artists',
+        'Intimate venue sound & seating',
+        'Food & beverage menu available at bar',
+      ],
       tickets: [
-        { name: 'General', pricePaise: 89900, total: 300, available: 14 },
-        { name: 'Front Row', pricePaise: 149900, total: 50, available: 5 },
+        {
+          name: 'General',
+          description: 'Standing / open seating entry pass',
+          pricePaise: 89900,
+          total: 300,
+          available: 14,
+        },
+        {
+          name: 'Front Row',
+          description: 'Reserved front-row acoustic seating',
+          pricePaise: 149900,
+          total: 50,
+          available: 5,
+        },
+      ],
+      schedule: [
+        {
+          startTime: '19:00',
+          endTime: '19:30',
+          title: 'Doors Open',
+          description: 'Seating check-in and pre-show playlist.',
+        },
+        {
+          startTime: '19:30',
+          endTime: '20:45',
+          title: 'Opening Set: Tara Kulkarni',
+          description: 'Stripped-down guitar and original stories.',
+        },
+        {
+          startTime: '21:00',
+          endTime: '22:30',
+          title: 'Headliner: The Coastline Trio',
+          description: 'Acoustic folk & ambient live ensemble.',
+        },
       ],
       speakers: [
         {
@@ -244,9 +369,26 @@ function buildEvents() {
       endTime: daysFromNow(12, 22, 30),
       capacity: 200,
       isFeatured: true,
+      highlights: [
+        '90+ minutes of live stand-up comedy',
+        'Curated lineup from Pune & Mumbai',
+        '18+ venue seating',
+      ],
       tickets: [
-        { name: 'Standard', pricePaise: 49900, total: 160, available: 95 },
-        { name: 'VIP Table', pricePaise: 99900, total: 40, available: 20 },
+        {
+          name: 'Standard',
+          description: 'General auditorium seating',
+          pricePaise: 49900,
+          total: 160,
+          available: 95,
+        },
+        {
+          name: 'VIP Table',
+          description: 'Front-stage table seating with priority entry',
+          pricePaise: 99900,
+          total: 40,
+          available: 20,
+        },
       ],
       speakers: [
         {
@@ -292,8 +434,34 @@ function buildEvents() {
       endTime: daysFromNow(28, 15, 0),
       capacity: 100,
       isFeatured: false,
+      highlights: [
+        'Hands-on Figma & Tailwind token lab',
+        'WCAG keyboard & screen reader audits',
+        'Starter repository & workbook included',
+        'Free community refreshments',
+      ],
       tickets: [
-        { name: 'Free RSVP', pricePaise: 0, total: 100, available: 58 },
+        {
+          name: 'Free RSVP',
+          description: 'Complimentary workshop seat — limited spots',
+          pricePaise: 0,
+          total: 100,
+          available: 58,
+        },
+      ],
+      schedule: [
+        {
+          startTime: '11:00',
+          endTime: '12:30',
+          title: 'Token Architecture & Component APIs',
+          description: 'Priya Menon · Design Systems Lead, CraftFlow',
+        },
+        {
+          startTime: '13:30',
+          endTime: '15:00',
+          title: 'Live Accessibility Testing Lab',
+          description: 'Karan Kapoor · Accessibility Specialist, InclusiveWeb',
+        },
       ],
       speakers: [
         {
@@ -435,8 +603,33 @@ function buildEvents() {
       endTime: daysFromNow(7, 13, 0),
       capacity: 500,
       isFeatured: false,
+      highlights: [
+        'Live Q&A with senior analysts',
+        'Downloadable SQL practice dataset',
+        'Recording sent to all registrants',
+      ],
       tickets: [
-        { name: 'Online Access', pricePaise: 0, total: 500, available: 342 },
+        {
+          name: 'Online Access',
+          description: 'Live stream link, Q&A access & SQL workbook',
+          pricePaise: 0,
+          total: 500,
+          available: 342,
+        },
+      ],
+      schedule: [
+        {
+          startTime: '11:00',
+          endTime: '11:50',
+          title: 'Retention Cohorts & Funnel Queries',
+          description: 'Aditi Iyer · Senior Product Analyst, GrowthLens',
+        },
+        {
+          startTime: '12:00',
+          endTime: '13:00',
+          title: 'Window Functions & Live SQL Clinic',
+          description: 'Harshil Gandhi · Analytics Engineer, DataCraft Studio',
+        },
       ],
       speakers: [
         {
@@ -519,6 +712,7 @@ async function seedEvents() {
     const events = buildEvents()
     let ticketCount = 0
     let speakerCount = 0
+    let scheduleCount = 0
 
     for (const event of events) {
       const categoryId = categoryIdBySlug.get(event.categorySlug)
@@ -528,15 +722,16 @@ async function seedEvents() {
 
       const eventResult = await client.query(
         `INSERT INTO events (
-           organizer_id, category_id, venue_id, title, slug, description,
+           organizer_id, category_id, venue_id, title, slug, description, highlights,
            banner_url, start_time, end_time, timezone, capacity, status, is_featured
          )
-         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, 'Asia/Kolkata', $10, 'PUBLISHED', $11)
+         VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, 'Asia/Kolkata', $11, 'PUBLISHED', $12)
          ON CONFLICT (slug) DO UPDATE
            SET category_id = EXCLUDED.category_id,
                venue_id = EXCLUDED.venue_id,
                title = EXCLUDED.title,
                description = EXCLUDED.description,
+               highlights = EXCLUDED.highlights,
                banner_url = EXCLUDED.banner_url,
                start_time = EXCLUDED.start_time,
                end_time = EXCLUDED.end_time,
@@ -552,6 +747,7 @@ async function seedEvents() {
           event.title,
           event.slug,
           event.description,
+          event.highlights || [],
           event.bannerUrl,
           event.startTime,
           event.endTime,
@@ -564,16 +760,26 @@ async function seedEvents() {
       for (const ticket of event.tickets) {
         await client.query(
           `INSERT INTO ticket_types (
-             event_id, name, price_paise, total_quantity, available_quantity, sale_start, sale_end
+             event_id, name, description, price_paise, total_quantity, available_quantity, sale_start, sale_end
            )
-           VALUES ($1, $2, $3, $4, $5, $6, $7)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
            ON CONFLICT (event_id, name) DO UPDATE
-             SET price_paise = EXCLUDED.price_paise,
+             SET description = EXCLUDED.description,
+                 price_paise = EXCLUDED.price_paise,
                  total_quantity = EXCLUDED.total_quantity,
                  available_quantity = EXCLUDED.available_quantity,
                  sale_start = EXCLUDED.sale_start,
                  sale_end = EXCLUDED.sale_end`,
-          [eventId, ticket.name, ticket.pricePaise, ticket.total, ticket.available, saleStart, saleEnd],
+          [
+            eventId,
+            ticket.name,
+            ticket.description || null,
+            ticket.pricePaise,
+            ticket.total,
+            ticket.available,
+            saleStart,
+            saleEnd,
+          ],
         )
         ticketCount += 1
       }
@@ -605,11 +811,25 @@ async function seedEvents() {
         )
         speakerCount += 1
       }
+
+      const schedule = event.schedule || []
+      await client.query(`DELETE FROM event_schedule_items WHERE event_id = $1`, [eventId])
+      for (let i = 0; i < schedule.length; i += 1) {
+        const item = schedule[i]
+        await client.query(
+          `INSERT INTO event_schedule_items (
+             event_id, start_time, end_time, title, description, sort_order
+           )
+           VALUES ($1, $2, $3, $4, $5, $6)`,
+          [eventId, item.startTime, item.endTime, item.title, item.description || null, i],
+        )
+        scheduleCount += 1
+      }
     }
 
     await client.query('COMMIT')
     console.log(
-      `Seeded ${CATEGORIES.length} categories, ${VENUES.length} venues, ${events.length} events (organizer: ${organizer.email}), ${ticketCount} ticket types, and ${speakerCount} speakers.`,
+      `Seeded ${CATEGORIES.length} categories, ${VENUES.length} venues, ${events.length} events (organizer: ${organizer.email}), ${ticketCount} ticket types, ${speakerCount} speakers, and ${scheduleCount} schedule items.`,
     )
   } catch (error) {
     await client.query('ROLLBACK')

@@ -63,3 +63,16 @@ export const eventSlugParamSchema = {
       .regex(/^[a-z0-9-]+$/, 'Invalid event slug'),
   }),
 }
+
+export const eventIdParamSchema = {
+  params: z.object({
+    id: z.uuid('Invalid event ID'),
+  }),
+}
+
+export const listSavedEventsQuerySchema = {
+  query: z.object({
+    page: z.coerce.number().int().min(1).default(1),
+    limit: z.coerce.number().int().min(1).max(50).default(12),
+  }),
+}
