@@ -1,7 +1,7 @@
 import cookieParser from 'cookie-parser'
 import express from 'express'
 import cors from 'cors'
-import { clientUrl } from './config/env.js'
+import { allowedOrigins } from './config/env.js'
 import { errorHandler, notFoundHandler } from './middlewares/errorHandler.js'
 import { requestId } from './middlewares/requestId.js'
 import { authRouter } from './routes/auth.routes.js'
@@ -10,12 +10,18 @@ import { userRouter } from './routes/user.routes.js'
 import { eventRouter } from './routes/event.routes.js'
 import { bookingRouter } from './routes/booking.routes.js'
 import { adminRouter } from './routes/admin.routes.js'
+import { organizerRouter } from './routes/organizer.routes.js'
 
 export const app = express()
 
 app.use(
     cors({
-        origin: clientUrl,
+        origin(origin, callback) {
+            if (!origin || allowedOrigins.includes(origin)) {
+                return callback(null, true)
+            }
+            return callback(null, false)
+        },
         credentials: true,
     })
 );
@@ -30,6 +36,7 @@ app.use('/api/users', userRouter)
 app.use('/api/events', eventRouter)
 app.use('/api/bookings', bookingRouter)
 app.use('/api/admin', adminRouter)
+app.use('/api/organizer', organizerRouter)
 
 
 

@@ -25,6 +25,10 @@ if (jwtSecret.length < 32) {
 export const jwtExpiresIn = process.env.JWT_EXPIRES_IN?.trim() || '7d'
 export const authCookieName = process.env.AUTH_COOKIE_NAME?.trim() || 'access_token'
 export const clientUrl = (process.env.CLIENT_URL?.trim() || 'http://localhost:5173').replace(/\/+$/, '')
+export const allowedOrigins = clientUrl
+  .split(',')
+  .map((origin) => origin.trim().replace(/\/+$/, ''))
+  .filter(Boolean)
 
 export const emailVerificationTtlHours = Number(process.env.EMAIL_VERIFICATION_TTL_HOURS || 24)
 if (!Number.isFinite(emailVerificationTtlHours) || emailVerificationTtlHours <= 0) {

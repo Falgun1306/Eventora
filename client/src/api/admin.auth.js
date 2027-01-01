@@ -144,6 +144,70 @@ export async function deleteAdminOrganizer(id) {
   return res.data?.organizer ?? null
 }
 
+/* ------------------------------ Events CRUD & Approval -------------------- */
+
+export async function getAdminCategories({ signal } = {}) {
+  const res = await api.get('/admin/categories', { signal })
+  return res.data ?? []
+}
+
+export async function getAdminVenues({ signal } = {}) {
+  const res = await api.get('/admin/venues', { signal })
+  return res.data ?? []
+}
+
+export async function listAdminEvents(filters = {}, { signal } = {}) {
+  const res = await api.get('/admin/events', {
+    params: cleanParams(filters),
+    signal,
+  })
+  return {
+    items: res.data ?? [],
+    meta: res.meta ?? null,
+  }
+}
+
+export async function getAdminEvent(id, { signal } = {}) {
+  const res = await api.get(`/admin/events/${id}`, { signal })
+  return res.data?.event ?? null
+}
+
+export async function createAdminEvent(payload = {}) {
+  const res = await api.post('/admin/events', payload)
+  return res.data?.event ?? null
+}
+
+export async function updateAdminEvent(id, updates = {}) {
+  const res = await api.patch(`/admin/events/${id}`, updates)
+  return res.data?.event ?? null
+}
+
+export async function approveAdminEvent(id) {
+  const res = await api.patch(`/admin/events/${id}/approve`)
+  return res.data?.event ?? null
+}
+
+export async function rejectAdminEvent(id, rejectionReason) {
+  const res = await api.patch(`/admin/events/${id}/reject`, { rejectionReason })
+  return res.data?.event ?? null
+}
+
+export async function updateAdminEventStatus(id, status, cancellationReason) {
+  const body = cancellationReason ? { status, cancellationReason } : { status }
+  const res = await api.patch(`/admin/events/${id}/status`, body)
+  return res.data?.event ?? null
+}
+
+export async function updateAdminEventFeatured(id, isFeatured) {
+  const res = await api.patch(`/admin/events/${id}/featured`, { isFeatured })
+  return res.data?.event ?? null
+}
+
+export async function deleteAdminEvent(id) {
+  const res = await api.delete(`/admin/events/${id}`)
+  return res.data?.event ?? null
+}
+
 /* ------------------------------ Overview Stats ---------------------------- */
 
 export async function getAdminOverviewStats({ signal } = {}) {
@@ -154,6 +218,7 @@ export async function getAdminOverviewStats({ signal } = {}) {
     allOrganizers,
     verifiedOrganizers,
     eventsRes,
+    pendingEventsRes,
   ] = await Promise.all([
     listAdminUsers({ page: 1, limit: 1 }, { signal }),
     listAdminUsers({ page: 1, limit: 1, status: 'ACTIVE' }, { signal }),
@@ -161,6 +226,7 @@ export async function getAdminOverviewStats({ signal } = {}) {
     listAdminOrganizers({ page: 1, limit: 1 }, { signal }),
     listAdminOrganizers({ page: 1, limit: 1, isVerified: true }, { signal }),
     api.get('/events', { params: { page: 1, limit: 1 }, signal }),
+    listAdminEvents({ page: 1, limit: 1, approvalStatus: 'PENDING' }, { signal }),
   ])
 
   return {
@@ -174,5 +240,6 @@ export async function getAdminOverviewStats({ signal } = {}) {
       0,
     ),
     publishedEvents: eventsRes.meta?.total ?? 0,
+    pendingEvents: pendingEventsRes.meta?.total ?? 0,
   }
 }

@@ -29,3 +29,14 @@ export async function findAllCategories(client = pool) {
   )
   return result.rows.map(formatCategory)
 }
+
+export async function findCategoryById(id, client = pool) {
+  const result = await client.query(
+    `SELECT id, name, slug, description, 0::int AS event_count
+     FROM categories
+     WHERE id = $1
+     LIMIT 1`,
+    [id],
+  )
+  return formatCategory(result.rows[0])
+}

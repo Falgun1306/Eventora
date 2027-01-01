@@ -3,6 +3,7 @@ import { Link, Navigate } from 'react-router-dom'
 import {
   AlertCircle,
   ArrowLeft,
+  CalendarDays,
   CheckCircle2,
   Home,
   LayoutDashboard,
@@ -17,6 +18,7 @@ import {
 } from 'lucide-react'
 import AdminAccountSection from '../components/admin/AdminAccountSection.jsx'
 import AdminOverviewSection from '../components/admin/AdminOverviewSection.jsx'
+import EventsSection from '../components/admin/EventsSection.jsx'
 import OrganizersSection from '../components/admin/OrganizersSection.jsx'
 import UsersSection from '../components/admin/UsersSection.jsx'
 import { getInitials } from '../components/admin/adminUtils.js'
@@ -26,6 +28,7 @@ const NAV_ITEMS = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
   { id: 'users', label: 'Users', icon: Users },
   { id: 'organizers', label: 'Organizers', icon: UserCog },
+  { id: 'events', label: 'Events', icon: CalendarDays },
   { id: 'account', label: 'Account', icon: ShieldCheck },
 ]
 
@@ -47,6 +50,7 @@ export default function AdminDashboard() {
   const { user, isAuthenticated, isCheckingAuth, logout } = useAuth()
   const [activeNav, setActiveNav] = useState('overview')
   const [sidebarOpen, setSidebarOpen] = useState(false)
+  const [openCreateEvent, setOpenCreateEvent] = useState(false)
   const [openCreateUser, setOpenCreateUser] = useState(false)
   const [openCreateOrganizer, setOpenCreateOrganizer] = useState(false)
   const [toast, setToast] = useState(null)
@@ -223,6 +227,10 @@ export default function AdminDashboard() {
           {activeNav === 'overview' && (
             <AdminOverviewSection
               onNavigate={(section) => setActiveNav(section)}
+              onQuickAddEvent={() => {
+                setOpenCreateEvent(true)
+                setActiveNav('events')
+              }}
               onQuickAddUser={() => {
                 setOpenCreateUser(true)
                 setActiveNav('users')
@@ -247,6 +255,14 @@ export default function AdminDashboard() {
               onNotify={handleNotify}
               openCreateOnMount={openCreateOrganizer}
               onCreateOpened={() => setOpenCreateOrganizer(false)}
+            />
+          )}
+
+          {activeNav === 'events' && (
+            <EventsSection
+              onNotify={handleNotify}
+              openCreateOnMount={openCreateEvent}
+              onCreateOpened={() => setOpenCreateEvent(false)}
             />
           )}
 

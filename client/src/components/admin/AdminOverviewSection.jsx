@@ -20,6 +20,7 @@ import { formatDate, getInitials } from './adminUtils.js'
 
 export default function AdminOverviewSection({
   onNavigate,
+  onQuickAddEvent,
   onQuickAddUser,
   onQuickAddOrganizer,
 }) {
@@ -118,8 +119,8 @@ export default function AdminOverviewSection({
       icon: CalendarDays,
       bg: 'bg-[#FEEFE1]',
       color: 'text-[#F68D2A]',
-      helper: 'Live across Eventora',
-      target: null,
+      helper: `${stats?.pendingEvents ?? 0} pending approval`,
+      target: 'events',
     },
   ]
 
@@ -145,6 +146,14 @@ export default function AdminOverviewSection({
           </button>
           <button
             type="button"
+            onClick={onQuickAddEvent}
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#3385F0] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2B71CC]"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            Add Event
+          </button>
+          <button
+            type="button"
             onClick={onQuickAddUser}
             className="inline-flex items-center gap-1.5 rounded-xl bg-[#EBF2F5] px-3.5 py-2 text-xs font-semibold text-[#1B2124] transition-colors hover:bg-[#DBE6EB]"
           >
@@ -154,7 +163,7 @@ export default function AdminOverviewSection({
           <button
             type="button"
             onClick={onQuickAddOrganizer}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-[#3385F0] px-3.5 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#2B71CC]"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-[#EBF2F5] px-3.5 py-2 text-xs font-semibold text-[#1B2124] transition-colors hover:bg-[#DBE6EB]"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Organizer
