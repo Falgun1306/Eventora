@@ -27,3 +27,8 @@ export async function getCurrentUser({ signal } = {}) {
     const res = await api.get('/auth/me', { signal })
     return res.data
 }
+
+export async function changePassword({ currentPassword, newPassword }) {
+    const res = await api.patch('/auth/change-password', { currentPassword, newPassword })
+    return res.data
+}

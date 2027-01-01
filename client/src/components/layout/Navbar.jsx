@@ -20,6 +20,12 @@ export default function Navbar({
   const cityValue = onCityChange ? selectedCity : localCity
   const displayName = user?.name || user?.username || 'Account'
   const userInitial = displayName.trim().charAt(0).toUpperCase()
+  const dashboardPath =
+    user?.role === 'ADMIN'
+      ? '/admin'
+      : user?.role === 'ORGANIZER'
+        ? '/organizer'
+        : '/dashboard'
 
   function handleCityInput(e) {
     const value = e.target.value
@@ -139,14 +145,18 @@ export default function Navbar({
             />
           ) : isAuthenticated ? (
             <div className="flex items-center gap-2 pl-1">
-              <div className="flex items-center gap-2 rounded-full border border-border bg-background py-1 pr-3 pl-1">
+              <Link
+                to={dashboardPath}
+                title="Go to dashboard"
+                className="flex items-center gap-2 rounded-full border border-border bg-background py-1 pr-3 pl-1 transition-colors hover:border-primary/40 hover:bg-surface-subtle"
+              >
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-primary-subtle text-xs font-semibold text-primary">
                   {userInitial}
                 </span>
                 <span className="max-w-35 truncate text-sm font-medium text-primary-text">
                   {displayName}
                 </span>
-              </div>
+              </Link>
 
               <button
                 type="button"
@@ -261,7 +271,11 @@ export default function Navbar({
               />
             ) : isAuthenticated ? (
               <>
-                <div className="mt-2 flex items-center gap-2.5 rounded-lg border border-border bg-background px-3 py-2">
+                <Link
+                  to={dashboardPath}
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="mt-2 flex items-center gap-2.5 rounded-lg border border-border bg-background px-3 py-2 transition-colors hover:border-primary/40 hover:bg-surface-subtle"
+                >
                   <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-primary-subtle text-xs font-semibold text-primary">
                     {userInitial}
                   </span>
@@ -275,7 +289,7 @@ export default function Navbar({
                       </p>
                     )}
                   </div>
-                </div>
+                </Link>
 
                 <button
                   type="button"
