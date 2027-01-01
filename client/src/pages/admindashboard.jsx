@@ -155,7 +155,7 @@ export default function AdminDashboard() {
                     : 'text-[#4D595E] hover:bg-[#F7FAFC] hover:text-[#111417]'
                 }`}
               >
-                <Icon className="h-[18px] w-[18px]" />
+                <Icon className="h-4.5 w-4.5" />
                 {item.label}
               </button>
             )
@@ -167,7 +167,7 @@ export default function AdminDashboard() {
             to="/"
             className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#4D595E] transition-colors hover:bg-[#F7FAFC] hover:text-[#111417]"
           >
-            <Home className="h-[18px] w-[18px]" />
+            <Home className="h-4.5 w-4.5" />
             Back to Site
           </Link>
           <button
@@ -175,7 +175,7 @@ export default function AdminDashboard() {
             onClick={logout}
             className="mt-1 flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#D02241] transition-colors hover:bg-[#F9E2E6]"
           >
-            <LogOut className="h-[18px] w-[18px]" />
+            <LogOut className="h-4.5 w-4.5" />
             Sign Out
           </button>
         </div>

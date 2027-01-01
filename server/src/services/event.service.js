@@ -1,12 +1,17 @@
 import {findAllCategories} from '../repositories/category.repository.js'
 import {
     findAvailableCities,
+    findEventByIdBasic,
     findFeaturedEvents,
     findPublishedEventBySlug,
     findPublishedEvents,
     findRelatedEvents,
     findTrendingEvents,
-    findUpcomingEvents
+    findUpcomingEvents,
+    isEventSavedByUser,
+    listSavedEventsForUser,
+    saveEventForUser,
+    unsaveEventForUser,
 } from '../repositories/event.repository.js'
 import { ApiError } from '../utility/apiError.js'
 
@@ -92,6 +97,38 @@ export async function fetchEventBySlug(slug) {
     return {
         event,
         relatedEvents,
+    }
+}
+
+export async function saveEvent(userId, eventId) {
+    const event = await findEventByIdBasic(eventId)
+    if (!event || !['PUBLISHED', 'COMPLETED'].includes(event.status)) {
+        throw new ApiError(404, 'Event not found', 'EVENT_NOT_FOUND')
+    }
+    await saveEventForUser(userId, eventId)
+    return { isSaved: true }
+}
+
+export async function unsaveEvent(userId, eventId) {
+    await unsaveEventForUser(userId, eventId)
+    return { isSaved: false }
+}
+
+export async function getEventSaveStatus(userId, eventId) {
+    const isSaved = await isEventSavedByUser(userId, eventId)
+    return { isSaved }
+}
+
+export async function fetchSavedEvents(userId, { page = 1, limit = 12 } = {}) {
+    const { items, total } = await listSavedEventsForUser(userId, { page, limit })
+    return {
+        items,
+        meta: {
+            page,
+            limit,
+            total,
+            totalPages: Math.ceil(total / limit) || 1,
+        },
     }
 }
 

@@ -239,7 +239,7 @@ export function DetailModal({ entity, kind = 'user', onClose }) {
                 }`}
               >
                 <p className="text-[11px] font-semibold text-[#77878F]">{item.label}</p>
-                <p className="mt-0.5 break-words text-sm font-medium text-[#111417]">
+                <p className="mt-0.5 wrap-break-word text-sm font-medium text-[#111417]">
                   {item.value}
                 </p>
               </div>

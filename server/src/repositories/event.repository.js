@@ -6,6 +6,7 @@ const BASE_EVENT_SELECT = `
     e.title,
     e.slug,
     e.description,
+    e.highlights,
     e.banner_url,
     e.start_time,
     e.end_time,
@@ -24,6 +25,7 @@ const BASE_EVENT_SELECT = `
     v.city AS venue_city,
     v.state AS venue_state,
     v.country AS venue_country,
+    v.postal_code AS venue_postal_code,
     COALESCE(ts.min_price_paise, 0)::bigint AS min_price_paise,
     COALESCE(ts.max_price_paise, 0)::bigint AS max_price_paise,
     COALESCE(ts.total_tickets, 0)::int AS total_tickets,
@@ -62,6 +64,7 @@ function formatEvent(row) {
     title: row.title,
     slug: row.slug,
     description: row.description,
+    highlights: Array.isArray(row.highlights) ? row.highlights : [],
     bannerUrl: row.banner_url,
     startTime: row.start_time,
     endTime: row.end_time,
@@ -83,6 +86,7 @@ function formatEvent(row) {
           city: row.venue_city,
           state: row.venue_state,
           country: row.venue_country,
+          postalCode: row.venue_postal_code,
         }
       : null,
     pricing: {
@@ -259,6 +263,7 @@ function formatTicketType(row) {
   return {
     id: row.id,
     name: row.name,
+    description: row.description || null,
     pricePaise,
     isFree: pricePaise === 0,
     totalQuantity: row.total_quantity,
@@ -283,10 +288,22 @@ function formatSpeaker(row) {
   }
 }
 
+function formatScheduleItem(row) {
+  if (!row) return null
+  return {
+    id: row.id,
+    startTime: row.start_time ? String(row.start_time).slice(0, 5) : null,
+    endTime: row.end_time ? String(row.end_time).slice(0, 5) : null,
+    title: row.title,
+    description: row.description || null,
+    sortOrder: row.sort_order,
+  }
+}
+
 export async function findPublishedEventBySlug(slug, client = pool) {
   const eventResult = await client.query(
     `${BASE_EVENT_SELECT}
-     WHERE e.slug = $1 AND e.status = 'PUBLISHED'
+     WHERE e.slug = $1 AND e.status IN ('PUBLISHED', 'COMPLETED')
      LIMIT 1`,
     [slug],
   )
@@ -294,15 +311,25 @@ export async function findPublishedEventBySlug(slug, client = pool) {
   const row = eventResult.rows[0]
   if (!row) return null
 
-  const [organizerResult, ticketTypesResult, speakersResult] = await Promise.all([
+  const [organizerResult, ticketTypesResult, speakersResult, scheduleResult] = await Promise.all([
     client.query(
       `SELECT
          u.id,
          u.name,
          u.username,
-         u.avatar_url
+         u.avatar_url,
+         op.organizer_name,
+         op.organization_name,
+         op.slug AS organization_slug,
+         op.bio AS organization_bio,
+         op.website_url,
+         op.support_email,
+         op.support_phone,
+         op.logo_url,
+         op.is_verified
        FROM events e
        INNER JOIN users u ON u.id = e.organizer_id
+       LEFT JOIN organizer_profiles op ON op.user_id = u.id
        WHERE e.id = $1`,
       [row.id],
     ),
@@ -310,6 +337,7 @@ export async function findPublishedEventBySlug(slug, client = pool) {
       `SELECT
          id,
          name,
+         description,
          price_paise,
          total_quantity,
          available_quantity,
@@ -334,6 +362,19 @@ export async function findPublishedEventBySlug(slug, client = pool) {
        ORDER BY sort_order ASC, name ASC`,
       [row.id],
     ),
+    client.query(
+      `SELECT
+         id,
+         start_time,
+         end_time,
+         title,
+         description,
+         sort_order
+       FROM event_schedule_items
+       WHERE event_id = $1
+       ORDER BY sort_order ASC, start_time ASC`,
+      [row.id],
+    ),
   ])
 
   const organizerRow = organizerResult.rows[0]
@@ -346,10 +387,20 @@ export async function findPublishedEventBySlug(slug, client = pool) {
           name: organizerRow.name,
           username: organizerRow.username,
           avatarUrl: organizerRow.avatar_url,
+          organizerName: organizerRow.organizer_name || organizerRow.name,
+          organizationName: organizerRow.organization_name || organizerRow.name,
+          slug: organizerRow.organization_slug || null,
+          bio: organizerRow.organization_bio || null,
+          websiteUrl: organizerRow.website_url || null,
+          supportEmail: organizerRow.support_email || null,
+          supportPhone: organizerRow.support_phone || null,
+          logoUrl: organizerRow.logo_url || null,
+          isVerified: Boolean(organizerRow.is_verified),
         }
       : null,
     ticketTypes: ticketTypesResult.rows.map(formatTicketType),
     speakers: speakersResult.rows.map(formatSpeaker),
+    schedule: scheduleResult.rows.map(formatScheduleItem),
   }
 }
 
@@ -369,4 +420,69 @@ export async function findRelatedEvents(
   )
 
   return result.rows.map(formatEvent)
+}
+
+export async function findEventByIdBasic(eventId, client = pool) {
+  const result = await client.query(
+    `SELECT id, slug, status FROM events WHERE id = $1 LIMIT 1`,
+    [eventId],
+  )
+  return result.rows[0] || null
+}
+
+export async function saveEventForUser(userId, eventId, client = pool) {
+  await client.query(
+    `INSERT INTO saved_events (user_id, event_id)
+     VALUES ($1, $2)
+     ON CONFLICT (user_id, event_id) DO NOTHING`,
+    [userId, eventId],
+  )
+}
+
+export async function unsaveEventForUser(userId, eventId, client = pool) {
+  await client.query(
+    `DELETE FROM saved_events
+     WHERE user_id = $1 AND event_id = $2`,
+    [userId, eventId],
+  )
+}
+
+export async function isEventSavedByUser(userId, eventId, client = pool) {
+  const result = await client.query(
+    `SELECT 1 FROM saved_events
+     WHERE user_id = $1 AND event_id = $2
+     LIMIT 1`,
+    [userId, eventId],
+  )
+  return result.rowCount > 0
+}
+
+export async function listSavedEventsForUser(
+  userId,
+  { page = 1, limit = 12 } = {},
+  client = pool,
+) {
+  const countResult = await client.query(
+    `SELECT COUNT(*)::int AS total
+     FROM saved_events se
+     INNER JOIN events e ON e.id = se.event_id
+     WHERE se.user_id = $1 AND e.status IN ('PUBLISHED', 'COMPLETED')`,
+    [userId],
+  )
+  const total = countResult.rows[0]?.total ?? 0
+  const offset = (page - 1) * limit
+
+  const rowsResult = await client.query(
+    `${BASE_EVENT_SELECT}
+     INNER JOIN saved_events se ON se.event_id = e.id AND se.user_id = $1
+     WHERE e.status IN ('PUBLISHED', 'COMPLETED')
+     ORDER BY se.created_at DESC
+     LIMIT $2 OFFSET $3`,
+    [userId, limit, offset],
+  )
+
+  return {
+    items: rowsResult.rows.map(formatEvent),
+    total,
+  }
 }

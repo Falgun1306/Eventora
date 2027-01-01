@@ -1,19 +1,26 @@
 import {Router} from 'express'
 import {
+    checkEventSaved,
     getCities,
     getEventBySlug,
     getFeaturedEvents,
     getHomePage,
     getTrendingEvents,
     getUpcomingEvents,
-    listEvents
+    listEvents,
+    listMySavedEvents,
+    saveEventHandler,
+    unsaveEventHandler,
 } from '../controller/event.controller.js'
+import { auth } from '../middlewares/auth.js'
 import { validate } from '../middlewares/validate.js'
-import { 
+import {
+    eventIdParamSchema,
     eventSlugParamSchema,
-    homepageQuerySchema, 
-    homepageSectionQuerySchema, 
-    listEventsQuerySchema 
+    homepageQuerySchema,
+    homepageSectionQuerySchema,
+    listEventsQuerySchema,
+    listSavedEventsQuerySchema,
 } from '../validators/event.validator.js'
 
 export const eventRouter = Router();
@@ -23,5 +30,9 @@ eventRouter.get('/featured', validate(homepageSectionQuerySchema), getFeaturedEv
 eventRouter.get('/trending', validate(homepageSectionQuerySchema), getTrendingEvents)
 eventRouter.get('/upcoming', validate(homepageSectionQuerySchema), getUpcomingEvents)
 eventRouter.get('/cities', getCities)
+eventRouter.get('/saved', auth, validate(listSavedEventsQuerySchema), listMySavedEvents)
 eventRouter.get('/', validate(listEventsQuerySchema), listEvents)
+eventRouter.get('/:id/save-status', auth, validate(eventIdParamSchema), checkEventSaved)
+eventRouter.post('/:id/save', auth, validate(eventIdParamSchema), saveEventHandler)
+eventRouter.delete('/:id/save', auth, validate(eventIdParamSchema), unsaveEventHandler)
 eventRouter.get('/:slug', validate(eventSlugParamSchema), getEventBySlug)
