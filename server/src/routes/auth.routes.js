@@ -9,7 +9,6 @@ import {
   resetPassword,
   verifyEmail,
 } from '../controller/auth.controller.js'
-import { asyncHandler } from '../middlewares/asyncHandler.js'
 import { auth } from '../middlewares/auth.js'
 import { validate } from '../middlewares/validate.js'
 import {
@@ -23,13 +22,13 @@ import {
 
 export const authRouter = Router()
 
-authRouter.post('/register', validate(registerSchema), asyncHandler(register))
-authRouter.post('/login', validate(loginSchema), asyncHandler(login))
-authRouter.post('/logout', auth, asyncHandler(logout))
-authRouter.get('/me', auth, asyncHandler(me))
+authRouter.post('/register', validate(registerSchema), register)
+authRouter.post('/login', validate(loginSchema), login)
+authRouter.post('/logout', auth, logout)
+authRouter.get('/me', auth, me)
 // authRouter.post('/verify-email', validate(verifyEmailSchema), asyncHandler(verifyEmail))
-authRouter.post('/forgot-password', validate(forgotPasswordSchema), asyncHandler(forgotPassword))
-authRouter.post('/reset-password', validate(resetPasswordSchema), asyncHandler(resetPassword))
-authRouter.patch('/change-password', auth, validate(changePasswordSchema), asyncHandler(changePassword))
+authRouter.post('/forgot-password', validate(forgotPasswordSchema), forgotPassword)
+authRouter.post('/reset-password', validate(resetPasswordSchema), resetPassword)
+authRouter.patch('/change-password', auth, validate(changePasswordSchema), changePassword)
 
 
