@@ -1,7 +1,29 @@
 import { Router } from "express";
 import { createOrganizer, createUser, deleteOrganizer, deleteUser, getMyAdminProfile, getOrganizerById, getUserById, listOrganizers, listUsers, updateMyAdminProfile, updateOrganizer, updateOrganizerStatus, updateOrganizerVerification, updateUser, updateUserStatus } from "../controller/admin.controller.js";
+import {
+  approveAdminEvent,
+  createAdminEvent,
+  deleteAdminEvent,
+  getAdminEventById,
+  listAdminEvents,
+  listCategories,
+  listVenues,
+  rejectAdminEvent,
+  updateAdminEvent,
+  updateAdminEventFeatured,
+  updateAdminEventStatus,
+} from "../controller/eventManage.controller.js";
 import { validate } from "../middlewares/validate.js";
 import { createOrganizerSchema, createUserSchema, idParamSchema, listOrganizersQuerySchema, listUsersQuerySchema, updateAdminSelfSchema, updateOrganizerSchema, updateOrganizerVerificationSchema, updateStatusSchema, updateUserSchema } from "../validators/admin.validator.js";
+import {
+  createAdminEventSchema,
+  eventIdParamSchema,
+  listManagedEventsQuerySchema,
+  rejectEventSchema,
+  updateAdminEventSchema,
+  updateEventFeaturedSchema,
+  updateEventStatusSchema,
+} from "../validators/eventManage.validator.js";
 import { auth } from "../middlewares/auth.js";
 import { authorize } from "../middlewares/authorize.js";
 
@@ -27,3 +49,18 @@ adminRouter.patch('/organizers/:id', validate(updateOrganizerSchema), updateOrga
 adminRouter.patch('/organizers/:id/status', validate(updateStatusSchema), updateOrganizerStatus)
 adminRouter.patch('/organizers/:id/verification', validate(updateOrganizerVerificationSchema), updateOrganizerVerification)
 adminRouter.delete('/organizers/:id', validate(idParamSchema), deleteOrganizer)
+
+/* ------------------------------ Categories & Venues ----------------------- */
+adminRouter.get('/categories', listCategories)
+adminRouter.get('/venues', listVenues)
+
+/* ------------------------------ Events CRUD & Approval -------------------- */
+adminRouter.get('/events', validate(listManagedEventsQuerySchema), listAdminEvents)
+adminRouter.post('/events', validate(createAdminEventSchema), createAdminEvent)
+adminRouter.get('/events/:id', validate(eventIdParamSchema), getAdminEventById)
+adminRouter.patch('/events/:id', validate(updateAdminEventSchema), updateAdminEvent)
+adminRouter.patch('/events/:id/approve', validate(eventIdParamSchema), approveAdminEvent)
+adminRouter.patch('/events/:id/reject', validate(rejectEventSchema), rejectAdminEvent)
+adminRouter.patch('/events/:id/status', validate(updateEventStatusSchema), updateAdminEventStatus)
+adminRouter.patch('/events/:id/featured', validate(updateEventFeaturedSchema), updateAdminEventFeatured)
+adminRouter.delete('/events/:id', validate(eventIdParamSchema), deleteAdminEvent)
